@@ -92,7 +92,7 @@ for (const garden of document.querySelectorAll('.garden')) {
     garden.append(sprig);
   }
   const flights = garden.closest('.card')
-    ? [[0,12,23],[1,78,35],[2,10,79],[3,83,84]]
+    ? [[0,9,13],[1,84,49],[2,10,79],[3,83,84]]
     : [[0,11,27],[1,79,38],[2,12,79],[3,79,83]];
   for (const [index, x, y] of flights) {
     const butterfly = document.createElement('div');
