@@ -101,8 +101,8 @@ address{font-style:normal;font-size:clamp(1.11rem,4.2vw,1.5rem);line-height:1.18
 .card .frame{inset:0;border:0;border-radius:0;box-shadow:none;background:
   url(assets/lace-top.webp) top center/60% auto no-repeat,
   url(assets/lace-bottom.webp) bottom center/60% auto no-repeat,
-  url(assets/border-left.webp) center left/17.6% 86% no-repeat,
-  url(assets/border-right.webp) center right/17.6% 86% no-repeat}
+  url(assets/border-left.webp) center left/14% 86% no-repeat,
+  url(assets/border-right.webp) center right/14% 86% no-repeat}
 .card .frame::after{display:none}
 .card{--rose:#bd2057;background:radial-gradient(ellipse at 50% 41%,#fffdf6a3,#fee4cd35),url(assets/paper.webp),var(--paper);border-radius:19px}
 .card .floral{width:31%;max-width:none}

@@ -79,7 +79,7 @@ for (const garden of document.querySelectorAll('.garden')) {
     flowers.className = 'floral ' + corner;
     garden.append(flowers);
   }
-  const sprigs = [
+  const sprigs = garden.closest('.card') ? [['leaf',3,35],['leaf',92,73]] : [
     ['bloom',3,16],['bloom',92,61],['bloom',5,78],['bloom',87,89],
     ['leaf',2,34],['leaf',90,22],['leaf',7,68],['leaf',93,77]
   ];
