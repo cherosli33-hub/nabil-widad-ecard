@@ -3,7 +3,6 @@ import { event } from './config.js';
 const cover = document.querySelector('#cover');
 const card = document.querySelector('main');
 const openButton = document.querySelector('#open');
-const skipButton = document.querySelector('#skip');
 const music = document.querySelector('#music');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const audio = new Audio();
@@ -62,10 +61,8 @@ openButton.addEventListener('click', () => {
   if (motion.matches) return enter(false);
   cover.classList.add('opening-state');
   openButton.disabled = true;
-  skipButton.focus({preventScroll:true});
   introTimer = setTimeout(() => enter(true), 3030);
 });
-skipButton.addEventListener('click', () => enter(false));
 if (!location.hash || !card.querySelector('[id="' + CSS.escape(location.hash.slice(1)) + '"]')) {
   card.hidden = true;
   cover.hidden = false;

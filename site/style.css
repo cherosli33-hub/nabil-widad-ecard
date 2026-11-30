@@ -37,7 +37,6 @@ button{font:inherit;cursor:pointer}
 .bow{position:absolute;width:57%;inset:36% auto auto 21.5%;transform-origin:50% 35%;filter:drop-shadow(0 3px 2px #58203948)}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:11px;text-decoration:none;border:3px double #e6d3a0;border-radius:999px;background:linear-gradient(155deg,#657943,#3d5227);color:#fff8e9;box-shadow:0 5px 12px #43522f32;padding:.47em 1.28em;min-height:48px;font-size:1.32rem;line-height:1.05}
 .button:hover{background:#354626}
-.skip{background:none;color:var(--ink);border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:1rem;padding:5px 12px}
 .opening-state .bow{animation:untie 1.45s both}.opening-state .lace{animation:untie 1.4s both}
 .opening-state .flap{animation:unfold 1.05s .85s both}
 .opening-state .letter{animation:emerge 1.3s 1.55s both}
