@@ -30,7 +30,7 @@ button{font:inherit;cursor:pointer}
 .envelope-back{background:linear-gradient(145deg,#c9d2a8,#76884b);border:1px solid #637441}
 .envelope-liner{inset:6px!important;background:repeating-linear-gradient(45deg,#fff4e5 0 3px,#f4e0cb 3px 5px);clip-path:polygon(0 0,100% 0,50% 66%)}
 .envelope .letter{inset:7% 8% 10%;display:grid;place-content:center;background:var(--paper) url(assets/paper.webp);border:4px double #ab9e64;box-shadow:0 3px 10px #43502c33;opacity:0}
-.letter .script{font-size:clamp(2rem,10vw,4rem)}
+.letter .script{font-size:clamp(1.45rem,7.8vw,3.25rem);line-height:1.15;white-space:nowrap}
 .pocket{background:linear-gradient(32deg,transparent 49%,#596c3e55 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(-32deg,transparent 49%,#596c3e55 50%,transparent 51%) right/50% 100% no-repeat,linear-gradient(150deg,#909f61,#beca98 55%,#8d9d62);clip-path:polygon(0 10%,50% 55%,100% 10%,100% 100%,0 100%);border:1px solid #7b8a56}
 .flap{transform-origin:top;background:linear-gradient(155deg,#d0daae,#a2b57a 60%,#75864c);clip-path:polygon(0 0,100% 0,100% 6%,53% 59%,47% 59%,0 6%)}
 .envelope .lace{inset:auto 2% 33%;height:13%;background:radial-gradient(circle at center,transparent 28%,#fff8e6de 32% 53%,transparent 55%) 0 0/17px 17px,linear-gradient(transparent 44%,#fff8e6aa 44% 56%,transparent 56%);border-radius:0}
