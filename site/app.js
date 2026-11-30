@@ -79,18 +79,32 @@ for (const garden of document.querySelectorAll('.garden')) {
     flowers.className = 'floral ' + corner;
     garden.append(flowers);
   }
-  for (const [kind, x, y] of [['bloom',5,38],['bloom',88,66],['leaf',9,59],['leaf',83,29]]) {
+  const sprigs = [
+    ['bloom',3,16],['bloom',92,61],['bloom',5,78],['bloom',87,89],
+    ['leaf',2,34],['leaf',90,22],['leaf',7,68],['leaf',93,77]
+  ];
+  for (const [index, [kind, x, y]] of sprigs.entries()) {
     const sprig = document.createElement('div');
     sprig.className = kind;
     sprig.style.left = x + '%';
     sprig.style.top = y + '%';
+    sprig.style.setProperty('--garden-delay', (-index * 1.31) + 's');
     garden.append(sprig);
   }
-  for (const [index, x, y] of [[0,10,35],[1,80,49],[2,15,84]]) {
+  const flights = garden.closest('.card')
+    ? [[0,12,23],[1,78,35],[2,10,79],[3,83,84]]
+    : [[0,11,27],[1,79,38],[2,12,79],[3,79,83]];
+  for (const [index, x, y] of flights) {
     const butterfly = document.createElement('div');
     butterfly.className = index % 2 ? 'butterfly second' : 'butterfly';
     butterfly.style.left = x + '%';
     butterfly.style.top = y + '%';
+    butterfly.style.setProperty('--garden-delay', (-index * 3.6) + 's');
+    butterfly.style.setProperty('--wing-duration', (9 + index * 1.8) + 's');
+    butterfly.style.setProperty('--flight-x', index % 2 ? '-34px' : '36px');
+    butterfly.style.setProperty('--rest-x', index % 2 ? '14px' : '-14px');
+    butterfly.style.setProperty('--butterfly-image', index % 2
+      ? 'url(assets/butterfly-bottom.webp)' : 'url(assets/butterfly-top.webp)');
     butterfly.append(...Array.from({length:2}, () => {
       const wing = document.createElement('span');
       wing.className = 'wing';
@@ -98,11 +112,11 @@ for (const garden of document.querySelectorAll('.garden')) {
     }));
     garden.append(butterfly);
   }
-  for (let index = 0; index < 6; index++) {
+  for (let index = 0; index < 10; index++) {
     const petal = document.createElement('span');
     petal.className = 'petal';
     petal.style.left = Math.round((index * 17 + 6) % 95) + '%';
-    petal.style.setProperty('--duration', (13 + index * 2) + 's');
+    petal.style.setProperty('--duration', (9 + index * 1.3) + 's');
     petal.style.setProperty('--delay', (-index * 3.7) + 's');
     petal.style.setProperty('--drift', (index % 2 ? 54 : -40) + 'px');
     garden.append(petal);

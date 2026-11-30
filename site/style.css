@@ -97,3 +97,64 @@ address{font-style:normal;font-size:clamp(1.11rem,4.2vw,1.5rem);line-height:1.18
 .floral.tr{transform-origin:50% 0}
 .wing+.wing{inset:0 0 0 50%;translate:none;scale:none;transform-origin:left;background:none}
 .wing+.wing::before{content:"";position:absolute;inset:0;background:center/100% 100% url(assets/wing.webp);transform:scaleX(-1)}
+/* The original stationery border is assembled from independent edge and lace panels. */
+.card .frame{inset:0;border:0;border-radius:0;box-shadow:none;background:
+  url(assets/lace-top.webp) top center/60% auto no-repeat,
+  url(assets/lace-bottom.webp) bottom center/60% auto no-repeat,
+  url(assets/border-left.webp) center left/17.6% 86% no-repeat,
+  url(assets/border-right.webp) center right/17.6% 86% no-repeat}
+.card .frame::after{display:none}
+.card{--rose:#bd2057;background:radial-gradient(ellipse at 50% 41%,#fffdf6a3,#fee4cd35),url(assets/paper.webp),var(--paper);border-radius:19px}
+.card .floral{width:31%;max-width:none}
+.card .floral.bl,.card .floral.br{width:29%}
+.card-bow{width:29%;max-width:none}
+.top-bow{top:.8%;transform-origin:50% 25%;animation:ribbon-breathe 5.8s ease-in-out infinite}
+.bottom-bow{bottom:.9%;transform-origin:50% 25%;animation:ribbon-breathe 6.7s -2.1s ease-in-out infinite reverse}
+@keyframes ribbon-breathe{0%,100%{transform:rotate(-1.8deg) scaleX(.99)}50%{transform:translateY(2px) rotate(1.5deg) scaleX(1.027)}}
+.cover:not(.opening-state) .bow{animation:ribbon-breathe 6s ease-in-out infinite}
+.card .names{color:#bf2058}
+.card .names span{color:#c32258;text-shadow:0 1px 0 #9a214f44}
+.card .names em{color:#c35b72}
+.card .opening,.card .message{color:#263922}
+.card .date-panel{border-color:#bd882e;box-shadow:inset 0 0 0 1px #fffbe5}
+.card .date-panel .icon{color:#983d2c}
+.card .maps{position:relative;overflow:hidden;width:min(100%,360px);border-color:#deb448;background:linear-gradient(155deg,#73872d,#43540e);text-shadow:0 1px 1px #273212}
+.card .maps::after{content:"";position:absolute;inset:1px 0;pointer-events:none;background:linear-gradient(104deg,transparent 28%,#fff5bf36 48%,transparent 68%);animation:map-glint 6.2s 1s ease-in-out infinite}
+@keyframes map-glint{0%,55%{transform:translateX(-114%)}83%,100%{transform:translateX(114%)}}
+.card .ornament{color:#677719}
+.card .ornament::before,.card .ornament::after{border-color:#79842a #a88d48}
+.card .closing{color:#ad1f52}
+.garden .floral{animation:corner-breeze 7.5s ease-in-out infinite alternate}
+.garden .floral.tr{animation-delay:-4.3s}
+.garden .floral.bl{animation-delay:-2.7s}
+.garden .floral.br{animation-delay:-6s}
+@keyframes corner-breeze{0%{transform:translate(-1px,0) rotate(-2.7deg) scale(.99)}100%{transform:translate(2px,2px) rotate(2.8deg) scale(1.025)}}
+.garden .bloom{animation:flower-pulse 7.4s var(--garden-delay) ease-in-out infinite}
+.garden .leaf{animation:leaf-breeze 5.8s var(--garden-delay) ease-in-out infinite}
+@keyframes flower-pulse{0%,100%{transform:rotate(-7deg) scale(.83)}48%{transform:translateY(-4px) rotate(10deg) scale(1.1)}}
+@keyframes leaf-breeze{0%,100%{transform:rotate(-12deg) scale(.92)}35%{transform:translate(3px,-4px) rotate(13deg) scale(1.08)}66%{transform:translate(-2px,1px) rotate(-6deg)}}
+.intro .card .garden{animation:garden-appear 1.7s ease-out both}
+@keyframes garden-appear{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+.garden .butterfly{width:clamp(35px,11.5%,81px);height:auto;aspect-ratio:1.04;perspective:155px;animation:butterfly-route var(--wing-duration) var(--garden-delay) ease-in-out infinite}
+.butterfly .wing,.butterfly .wing+.wing{background:none;animation:wing-beat .46s ease-in-out infinite alternate}
+.butterfly .wing::before,.butterfly .wing+.wing::before{content:"";position:absolute;inset:0;background:var(--butterfly-image) left center/200% 100% no-repeat;transform:none}
+.butterfly .wing+.wing::before{background-position:right center}
+.butterfly.second{scale:.9}
+@keyframes wing-beat{0%{transform:rotateY(5deg)}100%{transform:rotateY(56deg)}}
+@keyframes butterfly-route{
+  0%,100%{transform:translate(0,0) rotate(-8deg)}
+  22%{transform:translate(var(--flight-x),-42px) rotate(12deg)}
+  42%{transform:translate(1px,-11px) rotate(-15deg)}
+  62%,70%{transform:translate(var(--rest-x),25px) rotate(6deg)}
+  87%{transform:translate(var(--flight-x),9px) rotate(-16deg)}
+}
+.garden .petal{width:16px;height:20px;border-radius:0;background:transparent url(assets/petal-real.webp) center/contain no-repeat;animation:petal-flight var(--duration) var(--delay) linear infinite}
+@keyframes petal-flight{
+  0%{opacity:0;transform:translate(0,0) rotate(-25deg)}
+  12%{opacity:.75}
+  30%{transform:translate(var(--drift),27vh) rotate(109deg)}
+  58%{transform:translate(0,59vh) rotate(207deg)}
+  88%{opacity:.65}
+  100%{opacity:0;transform:translate(var(--drift),105vh) rotate(355deg)}
+}
+@media (prefers-reduced-motion:reduce){.garden .petal{display:none}}
