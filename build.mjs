@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { cp, readFile, rm, writeFile } from 'node:fs/promises';
 
 const configured = process.env.SITE_URL;
@@ -8,7 +9,9 @@ await rm(output, {recursive:true,force:true});
 await cp(new URL('./site/',import.meta.url),output,{recursive:true});
 const html = new URL('index.html',output);
 const source = await readFile(html,'utf8');
-const imageUrl = siteUrl ? new URL('assets/og-nabil-widad.jpg',siteUrl).href : '';
+const ogPath = 'assets/og-nabil-widad.jpg';
+const ogVersion = createHash('sha256').update(await readFile(new URL(ogPath,output))).digest('hex').slice(0,12);
+const imageUrl = siteUrl ? new URL(ogPath + '?v=' + ogVersion,siteUrl).href : '';
 const tags = siteUrl ? [
   `<link rel="canonical" href="${siteUrl.href}">`,
   `<meta property="og:url" content="${siteUrl.href}">`,
@@ -17,4 +20,3 @@ const tags = siteUrl ? [
   `<meta name="twitter:image" content="${imageUrl}">`
 ].join('\n') : '';
 await writeFile(html, source.replace('<!-- PUBLIC_URL_METADATA -->', tags));
-
